@@ -99,20 +99,52 @@ describe("deler som måles", () => {
 });
 
 describe("eksemplene", () => {
-  it("går opp, og det første er det et nytt prosjekt starter med", async () => {
-    const { BUILTIN, clean, cleanPart } = await import("./clean");
+  it("går opp", async () => {
+    const { BUILTIN, cleanPart } = await import("./clean");
     for (const b of BUILTIN) {
-      const p = { ...clean({}).projects[0], castOn: b.castOn, parts: b.parts };
-      const segs = plan(p);
+      const segs = plan(cleanProject({ id: "e", name: b.name, castOn: b.castOn, parts: b.parts }));
       expect(segs).toHaveLength(b.parts.length);
       for (const s of segs) expect(s.open || s.len > 0).toBe(true);
     }
-    const first = clean({}).projects[0];
-    expect(first.castOn).toBe(BUILTIN[0].castOn);
-    expect(first.parts).toEqual(BUILTIN[0].parts);
-    expect(first.example).toBe(true);
     /* merknaden fra et eksempel som er tatt ut, skrives om der den ligger lagret */
     expect(cleanPart({ type: "measure", note: "til skjerfet er langt nok" }).note).toBe("til det er langt nok");
     expect(JSON.stringify(BUILTIN).toLowerCase()).not.toContain("skjerf");
+  });
+});
+
+describe("første besøk", () => {
+  const starter = (extra: object) => ({
+    id: "s", name: "Mitt strikketøy", count: 0, castOn: 5, example: true, closed: {}, last: {},
+    parts: [{ type: "inc", by: 1, every: 6, target: 15 }, { type: "measure", note: "til skjerfet er langt nok" }, { type: "dec", by: 1, every: 6, target: 5 }],
+    ...extra,
+  });
+
+  it("starter uten prosjekter", async () => {
+    const { clean } = await import("./clean");
+    for (const empty of [null, {}, "tull", { projects: [] }]) {
+      const s = clean(empty);
+      expect(s.projects).toEqual([]);
+      expect(s.activeId).toBe("");
+    }
+  });
+
+  it("rydder bort eksempelprosjektet alle fikk før, men bare hvis det er urørt", async () => {
+    const { clean } = await import("./clean");
+    expect(clean({ activeId: "s", projects: [starter({})] }).projects).toEqual([]);
+    const mixed = clean({ activeId: "s", projects: [starter({}), starter({ id: "b", name: "Lue til meg" })] });
+    expect(mixed.projects.map((p) => p.id)).toEqual(["b"]);
+    expect(mixed.activeId).toBe("b");
+    /* strikket på, omdøpt eller endret: da er det ditt */
+    expect(clean({ projects: [starter({ count: 3 })] }).projects).toHaveLength(1);
+    expect(clean({ projects: [starter({ name: "Mitt" })] }).projects).toHaveLength(1);
+    expect(clean({ projects: [starter({ example: false })] }).projects).toHaveLength(1);
+    expect(clean({ projects: [starter({ closed: { 1: 12 } })] }).projects).toHaveLength(1);
+  });
+
+  it("tar vare på en eldre lagring med ett prosjekt på toppnivå", async () => {
+    const { clean } = await import("./clean");
+    const s = clean({ name: "Gammelt", count: 12, parts: [{ type: "plain", rows: 20 }] });
+    expect(s.projects.map((p) => [p.name, p.count])).toEqual([["Gammelt", 12]]);
+    expect(s.activeId).toBe(s.projects[0].id);
   });
 });

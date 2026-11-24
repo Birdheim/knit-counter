@@ -49,7 +49,7 @@ export const store = {
   update(change: (draft: AppState) => void) {
     const draft: AppState = JSON.parse(JSON.stringify(state));
     change(draft);
-    if (!draft.projects.some((p) => p.id === draft.activeId)) draft.activeId = draft.projects[0].id;
+    if (!draft.projects.some((p) => p.id === draft.activeId)) draft.activeId = draft.projects[0]?.id ?? "";
     draft.updatedAt = Date.now();
     set(draft);
     sync.changed();
@@ -148,7 +148,6 @@ export function restartProject(id: string) {
 export function deleteProject(id: string) {
   store.update((d) => {
     d.projects = d.projects.filter((p) => p.id !== id);
-    if (!d.projects.length) d.projects = [cleanProject({ name: "Nytt prosjekt", parts: [], count: 0 })];
   });
 }
 
@@ -167,8 +166,21 @@ export function saveToBank(id: string): boolean {
   return true;
 }
 
-export function removeFromBank(id: string) {
-  store.update((d) => void (d.bank = d.bank.filter((b) => b.id !== id)));
+/** Slett en oppskrift fra banken. Gir den tilbake sammen med plassen, så slettingen kan angres. */
+export function removeFromBank(id: string): { entry: Pattern; index: number } | null {
+  const index = state.bank.findIndex((b) => b.id === id);
+  if (index < 0) return null;
+  const entry = state.bank[index];
+  store.update((d) => void d.bank.splice(index, 1));
+  return { entry, index };
+}
+
+/** Legg en slettet oppskrift tilbake der den lå. */
+export function restoreToBank(removed: { entry: Pattern; index: number }): boolean {
+  if (state.bank.some((b) => b.id === removed.entry.id)) return true;
+  if (state.bank.length >= MAX_BANK) return false;
+  store.update((d) => void d.bank.splice(Math.min(removed.index, d.bank.length), 0, removed.entry));
+  return true;
 }
 
 /** En garnfarge som ikke er i bruk ennå, til et nytt prosjekt. */

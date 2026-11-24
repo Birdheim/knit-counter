@@ -62,12 +62,15 @@
 .txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
 .txt b{font-weight:800;font-size:16px;overflow-wrap:anywhere}
 .txt small{font-size:13.5px;font-weight:700;color:var(--muted)}
-.rowbtn .tag{flex:none;font-size:12.5px;font-weight:800;color:var(--muted)}
 .rows .x{flex:none;margin:0}
 a.rowbtn{text-decoration:none;color:var(--ink)}
 .rowbtn .go{flex:none;width:20px;height:20px;fill:none;stroke:var(--muted);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .rowbtn.flat{cursor:default}
 .rowbtn.flat:active{background:var(--surface)}
+.undo{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 14px;border-radius:14px;background:color-mix(in srgb,var(--sun) 16%,var(--surface));font-size:14.5px;font-weight:700}
+.undo:empty{display:none}
+.undo span{min-width:0;overflow-wrap:anywhere}
+.undo .btn{flex:none;width:auto;min-height:40px;padding:6px 16px}
 .picks{display:flex;flex-direction:column;gap:8px}
 
 

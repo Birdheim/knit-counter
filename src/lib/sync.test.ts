@@ -152,7 +152,8 @@ describe("synk mot kontoen", () => {
     await tick();
     expect(await d.sync.signOut()).toBe("");
     expect(d.sync.status().signedIn).toBe(false);
-    expect(names(d.state)).toEqual(["Mitt strikketøy:0"]);
+    /* enheten er tom igjen etter utlogging */
+    expect(names(d.state)).toEqual([]);
     expect(names(cloud.remote)).toEqual(["Fra laptopen:41"]);
   });
 

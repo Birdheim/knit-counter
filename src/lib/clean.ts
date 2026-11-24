@@ -88,7 +88,7 @@ export function cleanProject(input: unknown): Project {
   const has = Array.isArray(o.parts);
   return {
     id: okId(o.id),
-    name: typeof o.name === "string" ? o.name.slice(0, 40) : "Mitt strikketøy",
+    name: typeof o.name === "string" ? o.name.slice(0, 40) : "Nytt prosjekt",
     count: int(o.count, 0, 99999, 0),
     yarn: YARNS.some((y) => y.id === o.yarn) ? (o.yarn as string) : YARNS[0].id,
     castOn: int(o.castOn, 1, 999, has ? 5 : BUILTIN[0].castOn),
@@ -119,14 +119,22 @@ function unique<T extends { id: string }>(list: T[]): T[] {
   return list;
 }
 
+/** Før fikk alle et ferdig eksempelprosjekt ved første besøk. Nå starter listen tom,
+    og eksempelprosjektet ryddes bort hos dem som aldri har rørt det. */
+const STARTER_NAME = "Mitt strikketøy";
+const untouchedStarter = (p: Project) =>
+  p.example && p.name === STARTER_NAME && p.count === 0 && !Object.keys(p.closed).length && !Object.keys(p.last).length;
+
 export function clean(input: unknown): AppState {
   const o = obj(input);
   /* en eldre lagring hadde ett prosjekt på toppnivå */
-  let projects = Array.isArray(o.projects) ? o.projects.slice(0, MAX_PROJECTS).map(cleanProject) : [cleanProject(o)];
-  if (!projects.length) projects = [cleanProject({})];
+  const legacy = "parts" in o || "count" in o || "name" in o;
+  const projects = (Array.isArray(o.projects) ? o.projects.slice(0, MAX_PROJECTS).map(cleanProject) : legacy ? [cleanProject(o)] : [])
+    .filter((p) => !untouchedStarter(p));
   unique(projects);
   const bank = unique(Array.isArray(o.bank) ? o.bank.slice(0, MAX_BANK).map(cleanPattern) : []);
-  const activeId = projects.some((p) => p.id === o.activeId) ? (o.activeId as string) : projects[0].id;
+  /* tom streng når det ikke finnes noen prosjekter */
+  const activeId = projects.some((p) => p.id === o.activeId) ? (o.activeId as string) : (projects[0]?.id ?? "");
   return { activeId, projects, bank, updatedAt: int(o.updatedAt, 0, 8.64e15, 0) };
 }
 

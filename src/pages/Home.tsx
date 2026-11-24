@@ -10,9 +10,9 @@ import { useTitle } from "../lib/useTitle";
 export default function Home() {
   const state = useAppState();
   useTitle();
-  const started = state.projects.some((p) => p.count > 0);
-  const current = findProject(state, state.activeId) ?? state.projects[0];
   const n = state.projects.length;
+  const current = findProject(state, state.activeId) ?? state.projects[0];
+  const started = !!current && state.projects.some((p) => p.count > 0);
 
   return (
     <main className="home">
@@ -30,10 +30,17 @@ export default function Home() {
               <small>{current.name.trim() || "Uten navn"} · {summary(current)}</small>
             </Link>
           )}
-          <Link className={started ? "cta plain" : "cta"} to="/prosjekter">
-            <b>Mine prosjekter</b>
-            <small>{started ? (n === 1 ? "1 prosjekt" : `${n} prosjekter`) : "Start et prosjekt og legg inn oppskriften"}</small>
-          </Link>
+          {n === 0 ? (
+            <Link className="cta" to="/nytt">
+              <b>Lag ditt første prosjekt</b>
+              <small>Gi det et navn og legg inn oppskriften</small>
+            </Link>
+          ) : (
+            <Link className={started ? "cta plain" : "cta"} to="/prosjekter">
+              <b>Mine prosjekter</b>
+              <small>{n === 1 ? "1 prosjekt" : `${n} prosjekter`}</small>
+            </Link>
+          )}
         </nav>
       </div>
     </main>
