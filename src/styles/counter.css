@@ -85,8 +85,8 @@ a.icon-btn{text-decoration:none}
 .needle-end{fill:var(--needle-end)}
 .cloth{fill:var(--yarn);stroke:var(--yarn);stroke-width:5;stroke-linejoin:round}
 .cloth-knit{stroke:none}
-.vv{fill:none;stroke:color-mix(in srgb,var(--yarn) 62%,var(--ink));stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.5}
-.loop{fill:var(--yarn);stroke:color-mix(in srgb,var(--yarn) 70%,var(--ink));stroke-width:1.5}
+.vv{fill:none;stroke:color-mix(in srgb,var(--yarn) 62%,var(--shade));stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.5}
+.loop{fill:var(--yarn);stroke:color-mix(in srgb,var(--yarn) 70%,var(--shade));stroke-width:1.5}
 /* på lave skjermer er det ikke plass til tegningen */
 @container (max-height:230px){
   .knit{display:none}
@@ -108,10 +108,10 @@ a.icon-btn{text-decoration:none}
 .act.primary{
   min-height:66px;margin-bottom:6px;border:0;background:var(--yarn);color:var(--on-yarn);
   font-family:var(--font-display);font-size:21px;
-  box-shadow:0 6px 0 color-mix(in srgb,var(--yarn) 62%,var(--ink));
+  box-shadow:0 6px 0 color-mix(in srgb,var(--yarn) 62%,var(--shade));
   transition:transform .09s ease,box-shadow .09s ease;
 }
-.act.primary:active{background:var(--yarn);transform:translateY(4px);box-shadow:0 2px 0 color-mix(in srgb,var(--yarn) 62%,var(--ink))}
+.act.primary:active{background:var(--yarn);transform:translateY(4px);box-shadow:0 2px 0 color-mix(in srgb,var(--yarn) 62%,var(--shade))}
 .plus{font-size:28px;line-height:.8}
 .act-hint{margin:-2px 0 0;text-align:center;font-size:13.5px;font-weight:700;color:var(--muted)}
 /* på små skjermer får knappene plassen */

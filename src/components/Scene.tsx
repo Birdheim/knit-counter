@@ -9,9 +9,10 @@ const CLOSE = 78;
 /** hvor langt pupillene kan flytte seg */
 const REACH = 4.2;
 
-/** Tegningen på forsiden. Hun ser ned på strikketøyet. Kommer pekeren nær, følger hun den
+/** Tegningen på forsiden. Lampa er tent i kveldsmodus (knappen som slår den av og på,
+    ligger oppå tegningen i Home). Hun ser ned på strikketøyet. Kommer pekeren nær, følger hun den
     med øynene, og kommer den helt oppi ansiktet, stopper hun å strikke og hever øyenbrynene. */
-export function Scene() {
+export function Scene({ lit = false }: { lit?: boolean }) {
   const svgRef = useRef<SVGSVGElement>(null);
   const pupilsRef = useRef<SVGGElement>(null);
 
@@ -74,13 +75,22 @@ export function Scene() {
 
   return (
     <svg
-      className="scene" ref={svgRef} viewBox="0 0 540 440" role="img"
-      aria-label="En person sitter i en lenestol og strikker ved siden av en vedovn, med en kopp te på bordet og en katt som sover på gulvet."
+      className={lit ? "scene lit" : "scene"} ref={svgRef} viewBox="0 0 540 440" role="img"
+      aria-label="En person sitter i en lenestol og strikker under en gulvlampe, ved siden av en vedovn, med en kopp te på bordet og en katt som sover på gulvet."
     >
       <defs>
         <radialGradient id="stove-glow" cx="82" cy="302" r="120" gradientUnits="userSpaceOnUse">
           <stop offset="0" stopColor="#FFB45C" stopOpacity=".55" />
           <stop offset="1" stopColor="#FFB45C" stopOpacity="0" />
+        </radialGradient>
+        <linearGradient id="lamp-cone" x1="0" y1="80" x2="0" y2="400" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stopColor="#FFD98A" stopOpacity=".5" />
+          <stop offset=".55" stopColor="#FFD98A" stopOpacity=".2" />
+          <stop offset="1" stopColor="#FFD98A" stopOpacity=".04" />
+        </linearGradient>
+        <radialGradient id="lamp-halo" cx="320" cy="80" r="78" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stopColor="#FFE3A3" stopOpacity=".75" />
+          <stop offset="1" stopColor="#FFE3A3" stopOpacity="0" />
         </radialGradient>
         <pattern id="knit-fill" width="12" height="10" patternUnits="userSpaceOnUse">
           <path d="M1.5 1.5L6 8L10.5 1.5" fill="none" stroke="#D58F1E" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" opacity=".7" />
@@ -92,22 +102,28 @@ export function Scene() {
       <ellipse className="shadow" cx="82" cy="396" rx="56" ry="9" />
       <ellipse className="shadow" cx="304" cy="397" rx="150" ry="13" />
       <ellipse className="shadow" cx="470" cy="394" rx="38" ry="7" />
+      {/* lyset fra lampa: synes bare når den er tent */}
+      <path className="lamp-light" d="M284 80h72l112 320H172z" fill="url(#lamp-cone)" />
+
+      {/* gulvlampa: foten står bak stolen, og skjermen henger inn over strikketøyet */}
+      <ellipse className="lamp-iron" cx="436" cy="392" rx="20" ry="5" />
+      <path className="lamp-pole" d="M436 390V118q0-88-88-88h-28v12" />
 
       {/* vedovnen */}
       <circle className="glow" cx="82" cy="302" r="120" fill="url(#stove-glow)" />
-      <rect x="72" y="92" width="20" height="150" rx="6" fill="#232046" />
-      <rect x="67" y="150" width="30" height="9" rx="4" fill="#3A3768" />
-      <rect x="50" y="366" width="11" height="26" rx="4" fill="#232046" />
-      <rect x="103" y="366" width="11" height="26" rx="4" fill="#232046" />
-      <rect x="38" y="240" width="88" height="130" rx="18" fill="#232046" />
-      <rect x="32" y="232" width="100" height="15" rx="7.5" fill="#3A3768" />
+      <rect x="72" y="92" width="20" height="150" rx="6" className="iron" />
+      <rect x="67" y="150" width="30" height="9" rx="4" className="iron-trim" />
+      <rect x="50" y="366" width="11" height="26" rx="4" className="iron" />
+      <rect x="103" y="366" width="11" height="26" rx="4" className="iron" />
+      <rect x="38" y="240" width="88" height="130" rx="18" className="iron" />
+      <rect x="32" y="232" width="100" height="15" rx="7.5" className="iron-trim" />
       <rect x="53" y="270" width="58" height="62" rx="12" fill="#FFE9BE" />
       <g className="flames">
         <path className="flame f1" d="M82 328c-17 0-23-14-16-27 3 6 7 5 7-1 0-10 6-15 9-23 3 11 13 14 11 26 3-3 5-6 5-9 8 13 3 34-16 34z" fill="#F28B30" />
         <path className="flame f2" d="M82 328c-10 0-13-9-9-16 2 4 4 3 4-1 0-5 3-8 5-13 2 7 8 8 6 15 2-2 3-3 3-5 5 7 2 20-9 20z" fill="#F9C04A" />
       </g>
       <rect x="116" y="294" width="6" height="16" rx="3" fill="#8E8BBA" />
-      <path d="M52 346h60M52 354h60" stroke="#3A3768" strokeWidth="3" strokeLinecap="round" />
+      <path d="M52 346h60M52 354h60" className="iron-line" strokeWidth="3" strokeLinecap="round" />
 
       {/* katten */}
       <ellipse className="shadow" cx="170" cy="397" rx="46" ry="6" />
@@ -187,6 +203,15 @@ export function Scene() {
       {/* armlenene foran */}
       <rect x="190" y="238" width="56" height="130" rx="28" fill="#24439A" />
       <rect x="362" y="238" width="56" height="130" rx="28" fill="#24439A" />
+
+      {/* lampeskjermen, med snora du drar i */}
+      <circle className="lamp-halo" cx="320" cy="80" r="78" fill="url(#lamp-halo)" />
+      <g className="lamp-cord" key={lit ? "on" : "off"}>
+        <path d="M348 80v19" />
+        <circle cx="348" cy="103" r="4.500" />
+      </g>
+      <path className="lamp-shade" d="M303 42h34l21 38h-76z" />
+      <path className="lamp-rim" d="M282 80h76" />
 
       {/* bordet med tekoppen */}
       <rect x="465" y="298" width="10" height="90" fill="#B77B45" />

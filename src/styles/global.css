@@ -20,6 +20,8 @@
   --on-yarn:#231C2E;
   --needle:#D9A66B;
   --needle-end:#B77B45;
+  /* fargen som blandes inn for å gjøre noe mørkere (kanten under knapper, konturer) */
+  --shade:#232046;
 
   --pad:clamp(16px,5vw,24px);
   --gap:clamp(10px,2.2vh,20px);
@@ -27,6 +29,23 @@
   --font-display:"Grandstander","Nunito",ui-rounded,"Arial Rounded MT Bold",system-ui,sans-serif;
   --font-body:"Nunito",ui-rounded,system-ui,-apple-system,"Segoe UI",sans-serif;
   color-scheme:light;
+}
+
+/* Kveldsmodus: lampa på forsiden er tent. Samme farger, bare med mørk bunn og varm, lys tekst. */
+:root[data-theme="dark"]{
+  --bg:#1A1729;
+  --surface:#262238;
+  --ink:#F7EFE2;
+  --muted:#B4ACC4;
+  --line:#3D3856;
+  --rose:#CF3F68;
+  --rose-deep:#84203F;
+  --blue:#9DB3F5;
+  --blue-deep:#4C63B4;
+  --peach:#2C2640;
+  --ok:#2F9F6C; --danger:#FF8A78;
+  --shade:#0D0B16;
+  color-scheme:dark;
 }
 
 *{box-sizing:border-box}

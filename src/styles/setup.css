@@ -36,7 +36,7 @@
 
 .btn{min-height:48px;border-radius:14px;background:var(--surface);border:1.5px solid var(--line);font-weight:800;font-size:15px;padding:0 14px}
 .btn:active{background:color-mix(in srgb,var(--yarn) 14%,var(--surface))}
-.hold{position:relative;overflow:hidden}
+.hold{position:relative;overflow:hidden;touch-action:none}
 .hold::before{content:"";position:absolute;inset:0;background:color-mix(in srgb,var(--yarn) 45%,var(--surface));transform:scaleX(0);transform-origin:left;transition:transform .15s ease-out}
 .hold.holding::before{transform:scaleX(1);transition:transform 2s linear}
 .hold span{position:relative}

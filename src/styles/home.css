@@ -7,7 +7,7 @@
   text-align:center;position:relative;
 }
 .home-bar{position:absolute;top:max(var(--pad),env(safe-area-inset-top));right:max(var(--pad),env(safe-area-inset-right))}
-.home-scene{width:100%;max-width:min(520px,58vh)}
+.home-scene{width:100%;max-width:min(520px,58vh);position:relative}
 .home-text{width:100%;display:flex;flex-direction:column;align-items:center;gap:clamp(6px,1.4vh,12px)}
 .scene{display:block;width:100%;height:auto;overflow:visible;touch-action:manipulation}
 
@@ -40,6 +40,36 @@
 /* tegningen */
 .blob{fill:var(--peach)}
 .shadow{fill:#EBD5C2}
+.iron{fill:#232046}
+.iron-trim{fill:#3A3768}
+.iron-line{stroke:#3A3768}
+
+/* gulvlampa. Knappen ligger usynlig oppå skjermen og snora (målene er prosent av tegningen). */
+.lamp-btn{
+  position:absolute;left:50%;top:5%;width:18.5%;height:21%;min-width:44px;min-height:44px;
+  padding:0;border:0;border-radius:18px;background:transparent;cursor:pointer;touch-action:manipulation;
+}
+.lamp-iron{fill:#232046}
+.lamp-pole{fill:none;stroke:#232046;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.lamp-shade{fill:var(--sun);transition:fill .25s ease}
+.lamp-rim{fill:none;stroke:#D58F1E;stroke-width:4;stroke-linecap:round}
+.lamp-cord{animation:tug .4s ease-out}
+.lamp-cord path{fill:none;stroke:var(--muted);stroke-width:2;stroke-linecap:round}
+.lamp-cord circle{fill:var(--rose)}
+@keyframes tug{0%{transform:translateY(0)}35%{transform:translateY(7px)}70%{transform:translateY(-1px)}100%{transform:translateY(0)}}
+.lamp-light,.lamp-halo{opacity:0;transition:opacity .35s ease;pointer-events:none}
+.scene.lit .lamp-light,.scene.lit .lamp-halo{opacity:1}
+.scene.lit .lamp-shade{fill:#FFD877}
+.scene.lit .lamp-rim{stroke:#FFF1C9}
+
+/* i mørket må det som er mørkt i tegningen, lysne litt for å synes */
+:root[data-theme="dark"] .shadow{fill:#100E1B}
+:root[data-theme="dark"] .iron,:root[data-theme="dark"] .lamp-iron{fill:#3A3665}
+:root[data-theme="dark"] .iron-trim{fill:#55518C}
+:root[data-theme="dark"] .iron-line{stroke:#55518C}
+:root[data-theme="dark"] .lamp-pole{stroke:#6F6AA8}
+:root[data-theme="dark"] .cta.plain{box-shadow:0 6px 0 var(--blue-deep)}
+:root[data-theme="dark"] .cta.plain:active{box-shadow:0 2px 0 var(--blue-deep)}
 .flame{transform-origin:82px 328px}
 .f1{animation:flick 1.6s ease-in-out infinite}
 .f2{animation:flick 1s ease-in-out infinite reverse}
@@ -65,4 +95,5 @@
 
 @media (prefers-reduced-motion:reduce){
   .steam{opacity:.6}
+  .lamp-cord{animation:none}
 }

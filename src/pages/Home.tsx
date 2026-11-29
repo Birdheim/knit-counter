@@ -3,6 +3,7 @@ import { AccountChip } from "../components/AccountChip";
 import { Scene } from "../components/Scene";
 import { summary } from "../lib/pattern";
 import { findProject } from "../lib/store";
+import { toggleTheme, useTheme } from "../lib/theme";
 import { useAppState } from "../lib/useStore";
 import { useTitle } from "../lib/useTitle";
 
@@ -10,6 +11,7 @@ import { useTitle } from "../lib/useTitle";
 export default function Home() {
   const state = useAppState();
   useTitle();
+  const dark = useTheme() === "dark";
   const n = state.projects.length;
   const current = findProject(state, state.activeId) ?? state.projects[0];
   const started = !!current && state.projects.some((p) => p.count > 0);
@@ -18,7 +20,12 @@ export default function Home() {
     <main className="home">
       <div className="home-bar"><AccountChip /></div>
       <div className="home-scene">
-        <Scene />
+        <Scene lit={dark} />
+        <button
+          className="lamp-btn" type="button" aria-pressed={dark}
+          aria-label="Kveldsmodus" title={dark ? "Slå av lampa" : "Slå på lampa"}
+          onClick={toggleTheme}
+        />
       </div>
       <div className="home-text">
         <h1 className="wordmark">Rett <span>&amp;</span> Vrang</h1>

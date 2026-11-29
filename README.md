@@ -54,6 +54,7 @@ src/
     clean.ts            standardverdier, ferdige oppskrifter og opprydding av lagrede data
     store.ts            tilstanden og alle endringer av den
     sync.ts             synk mot kontoen (testet i sync.test.ts)
+    theme.ts            lyst eller mørkt utseende (lampa på forsiden slår det av og på)
     firebase.ts         Firebase bak synken
     rowInfo.tsx         teksten om det du strikker nå
   styles/
