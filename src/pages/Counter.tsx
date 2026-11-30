@@ -9,6 +9,7 @@ import { rowInfo } from "../lib/rowInfo";
 import { findProject, setActive, store, updateProject } from "../lib/store";
 import { useAppState } from "../lib/useStore";
 import { useTitle } from "../lib/useTitle";
+import { useWakeLock } from "../lib/useWakeLock";
 import { yarnHex } from "../lib/yarns";
 
 /** det siste du gjorde, så Angre vet hva den skal ta tilbake */
@@ -24,6 +25,8 @@ export default function Counter() {
   const [taps, setTaps] = useState(0);
 
   useTitle(project ? project.name.trim() || "Uten navn" : undefined);
+  /* skjermen skal ikke låse seg mens du sitter med strikketøyet */
+  useWakeLock();
   /* husk hvilket prosjekt som sist var åpent, til «Fortsett å strikke» på forsiden */
   const projectId = project?.id;
   useEffect(() => {
